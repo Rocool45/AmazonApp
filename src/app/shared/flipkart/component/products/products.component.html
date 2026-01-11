@@ -1,0 +1,25 @@
+<div class="product-card" [routerLink]="['/products',prod._id]" (click)="onSelect()">
+
+    <div class="card-actions">
+     <mat-icon>favorite</mat-icon>
+    </div>
+
+   
+    <img
+      [src]="prod.image_url"
+      class="card-img-top product-img"
+      alt="product"
+    />
+
+    <div class="card-body text-center">
+      <h6 class="product-title">
+        {{prod.bs_category}}
+      </h6>
+
+      <div class="price-rating">
+        <span class="price">₹ {{prod.final_price}}</span>
+        <span class="rating">⭐ {{prod.rating}}</span>
+      </div>
+    </div>
+
+  </div>

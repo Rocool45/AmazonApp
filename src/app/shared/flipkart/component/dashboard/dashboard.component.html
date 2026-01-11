@@ -1,0 +1,46 @@
+<app-navbar></app-navbar>
+
+<div class="container-fluid mt-2">
+  <div class="row">
+    <div class="col-12 main-carousel">
+
+<router-outlet></router-outlet>
+      <owl-carousel-o [options]="customOptions">
+
+        <ng-template carouselSlide *ngFor="let p of ProductArr">
+          <div class="carousel-slide">
+
+            <div class="full-card">
+              <img
+                [src]="p.image_url"
+                class="product-img"
+                alt="product"
+              />
+
+              <div class="info">
+                <h6>{{ p.title | slice:0:50 }}...</h6>
+
+                <div class="meta">
+                  <span class="price">
+                    {{ p.final_price | currency:'INR' }}
+                  </span>
+                  <span class="rating">⭐ {{ p.rating }}</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </ng-template>
+
+      </owl-carousel-o>
+    </div>
+  </div>
+  
+
+  <div class="row mt-3">
+    <div class="col-md-4 mb-4" *ngFor="let p of ProductArr">
+        <app-products [prod]="p"></app-products>
+    </div>
+  </div>
+</div>
+<router-outlet></router-outlet>

@@ -1,0 +1,59 @@
+
+<div class="parent">
+    <div class="card">
+        <div class="card-body">
+            <div class="loginform" *ngIf="!alreaduhaveaccount">
+                <form #loginForm="ngForm" (ngSubmit)="Onlogin()">
+                    <h2>Login</h2>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="text" name="email" ngModel class="form-control">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password </label>
+                        <input type="password" name="password" class="form-control" ngModel >
+                    </div>
+
+                    <button class="btn-block" mat-raised-button color="primary">Login</button>
+                    <p class="mt-3">Don't have Account ? <a (click)="alreaduhaveaccount=true" href="javascript:;">Signup</a></p>
+                </form>
+            </div>
+
+            <div class="Signupform" *ngIf="alreaduhaveaccount">
+                                    <h2>Signup</h2>
+                <form #Signupform="ngForm">
+                    <div class="form-group">
+                         <div class="form-group">
+                        <label for="firstName">First Name </label>
+                        <input type="text" name="firstName" class="form-control" ngModel >
+                    </div>
+
+                     <div class="form-group">
+                        <label for="lastName">Last Name </label>
+                        <input type="text" name="lastName" class="form-control" ngModel >
+                    </div>
+
+                        <label for="email">Email</label>
+                        <input type="text" name="email" ngModel class="form-control">
+                    </div>
+
+                     <div class="form-group">
+                        <label for="mobile">Mobile</label>
+                        <input type="tel" name="mobile" class="form-control" ngModel >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password </label>
+                        <input type="password" name="password" class="form-control" ngModel >
+                    </div>
+
+
+
+                    <button class="btn-block" mat-raised-button color="primary">Login</button>
+                    <p class="mt-3">Already Have An Account ? <a (click)="alreaduhaveaccount=false" href="javascript:;">Signup</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
