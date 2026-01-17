@@ -1,0 +1,72 @@
+.card {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.card-body {
+  display: flex;
+  gap: 20px;
+  padding: 16px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.img-box img {
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+}
+
+.details-box {
+  flex: 1;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.rating {
+  margin: 6px 0;
+}
+
+.rating-badge {
+  background: #388e3c;
+  color: #fff;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.reviews {
+  margin-left: 8px;
+  color: #777;
+  font-size: 13px;
+}
+
+.seller {
+  font-size: 13px;
+  color: #555;
+}
+
+.price-box {
+  text-align: right;
+  min-width: 180px;
+}
+
+.old-price {
+  text-decoration: line-through;
+  color: #878787;
+  font-size: 14px;
+}
+
+.discount {
+  color: #388e3c;
+  font-weight: 500;
+  margin-left: 6px;
+}
+
+.stock {
+  font-size: 13px;
+  color: #388e3c;
+}

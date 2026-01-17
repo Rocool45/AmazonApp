@@ -16,4 +16,8 @@ export class ProductsService {
   return  this._http.get(`${this.Base_Url}/products`)
   }
 
+   Product(id:string):Observable<any>{
+  return  this._http.get(`${this.Base_Url}/products/${id}`)
+  }
+
 }

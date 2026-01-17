@@ -1,1 +1,106 @@
-<p>product-detials works!</p>
+
+<div class="container-fluid mt">
+  <div class="row">
+    <div class="col-12">
+
+      <div class="card product-card">
+        <div class="row no-gutters">
+
+          <div class="col-md-6 position-relative">
+            <button routerLink="" class="btn btn-primary m-3">
+                  Continue With Shopping
+                </button>
+
+                <span
+              class="badge badge-warning amazon-choice text-right"
+              *ngIf="prodObj.amazon_choice">
+              Amazon's Choice
+            </span>
+
+            <span class="wishlist">
+              <i class="far fa-heart"></i>
+            </span>
+
+            <img
+              [src]="prodObj.image_url"
+              class="img p-4"
+              [alt]="prodObj.title"
+            />
+          </div>
+
+          <div class="col-md-6">
+            <div class="card-body">
+
+              <h5 class="product-title">
+                {{ prodObj.title }}
+              </h5>
+
+              <p class="brand">
+                by <strong>{{ prodObj.brand }}</strong>
+              </p>
+
+              <div class="rating-row mb-2">
+                <span class="rating">
+                  {{ prodObj.rating }} ★
+                </span>
+                <small class="text-muted ml-2">
+                  ({{ prodObj.reviews_count | number }} ratings)
+                </small>
+              </div>
+
+              <div class="price-row">
+                <span class="price">
+                  {{ prodObj.final_price | currency :"INR"}}
+                </span>
+
+                <span class="mrp" *ngIf="prodObj.initial_price">
+                 {{ prodObj.initial_price|currency : 'INR'}}
+                </span>
+
+                <span class="discount" *ngIf="prodObj.discount">
+                 {{
+              ((prodObj.initial_price - prodObj.final_price) / prodObj.initial_price * 100)
+              | number:'1.0-0'
+            }}% off
+                </span>
+              </div>
+              <p
+                class="availability mt-2"
+                [ngClass]="prodObj.is_available ? 'text-success' : 'text-danger'">
+                {{ prodObj.availability }}
+              </p>
+
+              <ul class="features">
+                <li *ngFor="let f of prodObj.features | slice:0:3">
+                  {{ f }}
+                </li>
+              </ul>
+
+              <!-- VARIANTS -->
+              <!-- <div class="variants mb-3">
+                <img
+                  *ngFor="let v of prodObj.variations"
+                  [src]="v.image"
+                  [title]="v.color"
+                 
+                />
+              </div> -->
+
+              <div class="btn-group w-100">
+                <button class="btn btn-outline-primary mr-2">
+                  <i class="fas fa-cart-plus"></i> Add to Cart
+                </button>
+                <button class="btn btn-warning">
+                  Buy Now
+                </button>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

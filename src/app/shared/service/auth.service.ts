@@ -12,7 +12,8 @@ export class AuthService {
     private _http : HttpClient
   ) { }
   // /api/users/login
-  $name : Subject<string> = new Subject() 
+  $signin : Subject<boolean> = new Subject<boolean>() 
+  // $isLogged : Subject<boolean> = new Subject() 
   // $name : BehaviorSubject<string> = new BehaviorSubject('') 
   login(obj:Ilogin):Observable<any>{
     return this._http.post<any>(`${this.BASE_URL}/users/login`,obj)

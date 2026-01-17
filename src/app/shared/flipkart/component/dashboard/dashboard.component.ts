@@ -9,7 +9,8 @@ import { IAmazonProduct } from 'src/app/shared/models/products';
   styleUrls: ['./dashboard.component.scss']
 })
 export class DashboardComponent implements OnInit {
-    ProductArr : Array<IAmazonProduct> =[]
+    ProductArr : Array<IAmazonProduct> =[];
+    grid :boolean= false 
   constructor(
     private _productSerivce : ProductsService
   ) { }
@@ -32,34 +33,24 @@ export class DashboardComponent implements OnInit {
     })
   }
 
-  
-  images = [
-    'https://picsum.photos/id/101/600/300',
-    'https://picsum.photos/id/102/600/300',
-    'https://picsum.photos/id/103/600/300'
-  ];
+ 
 
-  customOptions= {
-    loop: true,
-    margin: 10,
-    nav: false,
-    dots: false,
-     autoHeight: false,
-    autoplay: true,
-    autoplayTimeout: 3000,
-    responsive: {
-      0: {
-        items: 1
-      },
-      600: {
-        items: 2
-      },
-      1000: {
-        items: 3
-      }
-    }
-  };
+customOptions = {
+  loop: true,
+  autoplay: true,
+  autoplayTimeout: 2000,
+  autoplayHoverPause: true,
+  dots: false,
+  nav: false,
+  navText: ['‹', '›'],
+  smartSpeed: 900,
+  responsive: {
+    0: { items: 1 },
+    768: { items: 1 },
+    1200: { items: 1 }
+  }
+};
+
+};
 
 
-
-}

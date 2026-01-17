@@ -1,25 +1,44 @@
-<div class="product-card" [routerLink]="['/products',prod._id]" (click)="onSelect()">
+<div
+  class="product-card"
+  [routerLink]="prod._id"
+  (click)="onSelect()"
+>
+  <div class="card-actions">
+    <mat-icon
+      class="action-icon fav"
+      [class.active]="isFavourite"
+      (click)="toggleFavourite($event)"
+    >
+      favorite
+    </mat-icon>
 
-    <div class="card-actions">
-     <mat-icon>favorite</mat-icon>
-    </div>
-
-   
-    <img
-      [src]="prod.image_url"
-      class="card-img-top product-img"
-      alt="product"
-    />
-
-    <div class="card-body text-center">
-      <h6 class="product-title">
-        {{prod.bs_category}}
-      </h6>
-
-      <div class="price-rating">
-        <span class="price">₹ {{prod.final_price}}</span>
-        <span class="rating">⭐ {{prod.rating}}</span>
-      </div>
-    </div>
-
+    <mat-icon
+      class="action-icon view"
+      [routerLink]="prod._id"
+    >
+      visibility
+    </mat-icon>
   </div>
+
+  <img
+    [src]="prod.image_url"
+    class="card-img-top product-img"
+    alt="product"
+  />
+
+  <div class="card-body text-center">
+    <h6 class="product-title">{{ prod.bs_category }}</h6>
+
+    <div class="price-rating">
+      <span class="price">₹ {{ prod.final_price }}</span>
+      <span class="rating"><mat-icon>star</mat-icon> {{ prod.rating }}</span>
+    </div>
+
+    <button
+      class="btn btn-sm btn-primary mt-2"
+      (click)="addToCart($event)"
+    >
+      Add to Cart
+    </button>
+  </div>
+</div>

@@ -1,0 +1,56 @@
+    <div class="card" >
+    <div
+      class="card-body" role="button" 
+      *ngFor="let p of prodInfo"
+      
+    >
+
+      <div class="img-box">
+        <img [src]="p.image_url || p.images[0]" />
+      </div>
+
+      <div class="details-box">
+        <h5 class="title">{{ p.title }}</h5>
+
+        <div class="rating">
+          <span class="rating-badge">
+            {{ p.rating }} ★
+          </span>
+          <span class="reviews">
+            ({{ p.reviews_count }} ratings)
+          </span>
+        </div>
+
+        <p class="seller">
+          Category: {{ p.root_bs_category }}
+        </p>
+
+          
+            <button [routerLink]="p._id" role="button" mat-raised-button color="primary">view Details</button> 
+      
+      </div>
+      <div class="price-box">
+        <h4>
+          {{ p.final_price |currency :'INR'}}
+        </h4>
+
+        <span
+          class="old-price"
+          *ngIf="p.initial_price && p.initial_price > p.final_price"
+        >
+          {{ p.initial_price | currency:"INR"}}
+         
+        </span>
+         <span class="discount">
+            {{
+              ((p.initial_price - p.final_price) / p.initial_price * 100)
+              | number:'1.0-0'
+            }}% off
+          </span>
+
+        <p class="stock">
+          <strong>{{ p.availability }}</strong>
+        </p>
+      </div>
+    </div>
+</div>

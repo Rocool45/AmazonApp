@@ -7,20 +7,18 @@ import { ProductDetialsComponent } from "./shared/flipkart/component/product-det
 
 const AppRoute : Routes=[
     {
-        path:'',
+        path:'auth',
         component:AuthComponent
     },
       {
-        path:'products',
+        path:'',
         component:DashboardComponent,
-        children:[
-            {
-        path:'products/:id',
-        component:ProductDetialsComponent
     },
-        ]
+    {
+        path:':id',
+        component:ProductDetialsComponent,
     },
-       
+ 
     {
         path:"page-not-found",
         component:PageNotFoundComponent
